@@ -23,7 +23,7 @@ sparse_embeddings = FastEmbedSparse(model_name="Qdrant/bm25")
 llm = ChatOpenAI(
     model=os.getenv("OPENROUTER_MODEL"),
     api_key=os.getenv("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1",
+    base_url=os.getenv("OPENROUTER_URL"),
     temperature=0,
 )
 
