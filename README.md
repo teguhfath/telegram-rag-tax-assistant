@@ -186,7 +186,8 @@ Open `.env` and configure the required credentials:
 ```env
 # OpenRouter Configuration
 OPENROUTER_API_KEY=your_openrouter_api_key
-OPENROUTER_MODEL=meta/muse-ember-1.1:free
+OPENROUTER_MODEL=your_openrouter_model
+OPENROUTER_URL=https://openrouter.ai/api/v1
 
 # Embedding Configuration
 EMBEDDING_MODEL=BAAI/bge-m3
