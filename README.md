@@ -72,8 +72,7 @@ The application follows this workflow:
 telegram-rag-tax-assistant/
 │
 ├── data/
-│   ├── tax_regulations.pdf # Tax reference document
-|   └── tax_guidelines.pdf  # Tax reference document
+│   └── SDSN Pajak.pdf      # Tax reference document
 │
 ├── .env.example            # Environment configuration template
 ├── .gitignore              # Git exclusion rules
@@ -215,6 +214,7 @@ Example:
 
 ```text
 data/
+├── SDSN Pajak.pdf
 ├── tax_regulations.pdf
 └── tax_guidelines.pdf
 ```
