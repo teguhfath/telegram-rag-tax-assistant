@@ -1,0 +1,17 @@
+# Qdrant tetap memakai Qdrant Cloud (diatur lewat file .env), jadi tidak ada service Qdrant di sini.
+
+services:
+  bot:
+    image: teguhfath/telegram-rag-tax-assistant:1.0
+    container_name: tax-assistant-bot
+    env_file: .env
+    restart: unless-stopped
+
+  # Hanya jalan saat dipanggil: docker compose run --rm ingest
+  ingest:
+    image: teguhfath/telegram-rag-tax-assistant:1.0
+    command: python ingest.py
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    profiles: ["ingest"]
