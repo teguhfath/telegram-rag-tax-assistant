@@ -264,6 +264,46 @@ Open your Telegram bot and send:
 
 The bot will display a welcome message and allow users to submit tax-related questions through regular text messages.
 
+### Step 8. Running from Docker Hub
+
+You don't need the source code to run this application. You only need Docker, the two configuration files listed below, and your own credentials for OpenRouter, Qdrant Cloud, and a Telegram bot created through [@BotFather](https://t.me/BotFather).
+
+**Setup Instructions:**
+
+1. Create an empty directory and place `docker-compose.yml` and `.env.example` inside it.
+
+2. Copy `.env.example` to `.env` and fill in your credentials.
+
+3. **(One-time setup)** Place your PDF documents inside the `data/` directory, then run the ingestion process:
+
+   ```bash
+   docker compose run --rm ingest
+   ```
+
+4. Start the Telegram bot:
+
+   ```bash
+   docker compose up -d
+   ```
+
+5. Monitor the bot logs:
+
+   ```bash
+   docker compose logs -f bot
+   ```
+
+   To stop the application:
+
+   ```bash
+   docker compose down
+   ```
+
+**Docker Hub Image**
+
+The application image is available on Docker Hub:
+
+`teguhfath/telegram-rag-tax-assistant`
+
 ## 6. Usage Example
 
 **Example interaction:**
